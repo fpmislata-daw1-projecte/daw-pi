@@ -1,6 +1,7 @@
 nav:
   - "Inici":
       - index.md
+      - "Ecosistemes": ecosistemes
       - "Gestió del projecte": gestio
       - "Implementació": implementacio
   - "Calendari": calendari

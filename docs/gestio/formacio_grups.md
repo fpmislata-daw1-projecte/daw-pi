@@ -5,11 +5,15 @@ alias: formacio-grups
 ---
 
 # :fontawesome-solid-people-group: Formació dels grups
-El projecte es realitzarà en equips de __2 persones__.
+El projecte es realitzarà en __equips de 2 o 3 persones__. Cada equip
+desenvolupa una aplicació, i els equips s'agrupen en
+[[ecosistemes|:material-hub-outline: ecosistemes]] de 2 o 3 equips
+les aplicacions dels quals es connecten entre elles.
 
 ## Formació dels grups
-Els grups seran __assignats pel professorat__, no es tracta d'una elecció
-lliure de l'alumnat.
+Tant els equips com els ecosistemes seran __assignats pel professorat__,
+no es tracta d'una elecció lliure de l'alumnat. Una vegada format, cada
+ecosistema tria la temàtica en què treballarà.
 
 ## Contracte del grup { #contracte }
 Cada grup ha de redactar, a l'inici del projecte, un __contracte de grup__
@@ -22,7 +26,7 @@ treballar de manera efectiva, com per exemple:
 - Les conseqüències en cas que algun membre no complisca els acords.
 
 Aquest contracte __pot ser revisat i modificat pel propi grup__ al llarg
-del projecte, sempre que ambdós membres hi estiguen d'acord.
+del projecte, sempre que tots els membres hi estiguen d'acord.
 
 Tal com s'indica a l'[[avaluacio|:material-clipboard-check: Avaluació]],
 el compliment del contracte es revisarà a cada

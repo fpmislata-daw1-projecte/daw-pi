@@ -27,8 +27,11 @@ El projecte consisteix en el desenvolupament d'una aplicació web des de zero,
 que proporcionarà als estudiants una oportunitat per integrar i aplicar els coneixements
 adquirits en els diferents mòduls professionals i veure el procés complet d'un desenvolupament d'una aplicació web senzilla.
 
-Els estudiants treballaran en equips de 2 persones, amb l'objectiu de fomentar el treball en equip d'una manera col·laborativa i cooperativa,
+Els estudiants treballaran en equips de 2 o 3 persones, amb l'objectiu de fomentar el treball en equip d'una manera col·laborativa i cooperativa,
 la comunicació efectiva i la gestió i resolució de possibles conflictes.
+
+A més, els equips s'agruparan en [[ecosistemes|:material-hub-outline: ecosistemes]]:
+grups de 2 o 3 equips que desenvolupen aplicacions de negocis relacionats i que es connecten entre elles.
 
 El desenvolupament del projecte es portarà a terme mitjançant la metodologia àgil SCRUM i estarà dividit en Sprints,
 en els quals els estudiants hauran d'organitzar-se per tal d'assolir els objectius que s'hagen proposat.

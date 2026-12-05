@@ -68,3 +68,132 @@ tr:hover .rubric__criteria-element.checked {
 .rubric__criteria-element-score {
   color: var(--md-default-fg-color--light)
 }
+
+/* Diagrama d'ecosistema */
+.md-typeset figure:has(> .eco-diagram) {
+  width: 100%;
+}
+
+.md-typeset .eco-diagram {
+  --eco-line: var(--md-default-fg-color--light);
+  width: 100%;
+  max-width: 800px;
+  margin: 1.5em auto 0;
+}
+
+.eco-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+
+.eco-frame {
+  fill: var(--md-code-bg-color);
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 6;
+}
+
+.eco-title {
+  fill: var(--md-default-fg-color--light);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eco-team--a { --eco-color: #3b82f6; }
+.eco-team--b { --eco-color: #f59e0b; }
+.eco-team--c { --eco-color: #10b981; }
+
+.eco-card {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--lightest);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+  transition: stroke 0.2s;
+}
+
+.eco-team:hover .eco-card {
+  stroke: var(--eco-color);
+}
+
+.eco-card-header {
+  fill: var(--eco-color);
+}
+
+.eco-team-label {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  opacity: 0.85;
+}
+
+.eco-team-name {
+  fill: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.eco-layer {
+  fill: color-mix(in srgb, var(--eco-color) 10%, var(--md-default-bg-color));
+  stroke: var(--eco-color);
+  stroke-width: 1.5;
+}
+
+.eco-layer--server {
+  fill: color-mix(in srgb, var(--eco-color) 28%, var(--md-default-bg-color));
+  stroke-width: 2.5;
+}
+
+.eco-layer-text {
+  fill: var(--md-default-fg-color);
+  font-size: 15px;
+}
+
+.eco-layer-text--strong {
+  font-weight: 700;
+}
+
+.eco-inner-arrow {
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1.5;
+}
+
+.eco-arrowhead {
+  fill: var(--eco-line);
+}
+
+.eco-arrowhead--inner {
+  fill: var(--md-default-fg-color--lighter);
+}
+
+.eco-link-line {
+  fill: none;
+  stroke: var(--eco-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 5;
+  animation: eco-flow 1.2s linear infinite;
+}
+
+.eco-link-line--static {
+  animation: none;
+}
+
+.eco-link-label,
+.eco-legend-text {
+  fill: var(--md-default-fg-color--light);
+  font-size: 13px;
+  font-style: italic;
+}
+
+@keyframes eco-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-link-line { animation: none; }
+}
