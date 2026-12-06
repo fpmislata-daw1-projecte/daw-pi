@@ -1,6 +1,7 @@
 ---
 title: Bases de dades
+icon: lucide/database
 alias: rubriques-bd
 ---
-# Bases de dades
+# :lucide-database: Bases de dades
 

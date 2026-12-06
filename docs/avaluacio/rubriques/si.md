@@ -1,9 +1,10 @@
 ---
 title: Sistemes informàtics
+icon: lucide/server
 alias: rubriques-si
 ---
 
-# Sistemes informàtics
+# :lucide-server: Sistemes informàtics
 
 ## Lliurament 1 - Estudi de les necessitats del sistema
 

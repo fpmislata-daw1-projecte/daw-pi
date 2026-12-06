@@ -197,3 +197,128 @@ tr:hover .rubric__criteria-element.checked {
 @media (prefers-reduced-motion: reduce) {
   .eco-link-line { animation: none; }
 }
+
+/* Diagrames SVG genèrics */
+.md-typeset figure:has(> .dg) {
+  width: 100%;
+}
+
+.md-typeset .dg {
+  --dg-line: var(--md-default-fg-color--light);
+  width: 100%;
+  max-width: 800px;
+  margin: 1.5em auto 0;
+}
+
+.dg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+
+.dg .dg--blue   { --dg-color: #3b82f6; }
+.dg .dg--orange { --dg-color: #f59e0b; }
+.dg .dg--green  { --dg-color: #10b981; }
+.dg .dg--purple { --dg-color: #8b5cf6; }
+
+.dg-band {
+  fill: var(--md-code-bg-color);
+  stroke: var(--md-default-fg-color--lightest);
+  stroke-dasharray: 8 6;
+}
+
+.dg-band-title {
+  fill: var(--md-default-fg-color);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dg-band-subtitle {
+  fill: var(--md-default-fg-color--light);
+  font-size: 12px;
+}
+
+.dg-box {
+  fill: color-mix(in srgb, var(--dg-color) 10%, var(--md-default-bg-color));
+  stroke: var(--dg-color);
+  stroke-width: 1.5;
+}
+
+.dg-box--strong {
+  fill: color-mix(in srgb, var(--dg-color) 26%, var(--md-default-bg-color));
+  stroke-width: 2.5;
+}
+
+.dg-box--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.dg-box-header {
+  fill: var(--dg-color);
+}
+
+.dg-header-text {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dg-text {
+  fill: var(--md-default-fg-color);
+  font-size: 14px;
+}
+
+.dg-text--strong {
+  font-weight: 700;
+}
+
+.dg-text--small {
+  fill: var(--md-default-fg-color--light);
+  font-size: 12px;
+}
+
+.dg-line {
+  fill: none;
+  stroke: var(--dg-line);
+  stroke-width: 1.8;
+}
+
+.dg-line--flow {
+  stroke-dasharray: 7 5;
+  animation: eco-flow 1.2s linear infinite;
+}
+
+.dg-line--muted {
+  stroke: var(--md-default-fg-color--lighter);
+}
+
+.dg-arrowhead {
+  fill: var(--dg-line);
+}
+
+.dg-label {
+  fill: var(--md-default-fg-color--light);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.dg-lifeline {
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-line--flow { animation: none; }
+}
+
+.dg-line--dashed {
+  stroke-dasharray: 6 5;
+}
+
+.dg-code {
+  fill: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 12px;
+}

@@ -1,51 +1,61 @@
 ---
 title: Base de dades
-icon: material/database
+icon: lucide/database
 alias: bd
 ---
 
 *[SGBD]: Sistema Gestor de Bases de Dades
+*[DAO]: Data Access Object
+*[SQL]: Structured Query Language
 
-# :material-database: Base de dades
-Una __base de dades ben dissenyada__ és fonamental per a garantir la
-integritat, la coherència i el bon rendiment de l'aplicació, sobretot
-tenint en compte que hi accediran diversos usuaris de manera concurrent.
+# :lucide-database: Base de dades
+La base de dades és on l'aplicació guarda tota la seua informació. Una __base de dades ben
+dissenyada__ és fonamental per a garantir la integritat i la coherència de les dades i el
+bon rendiment de l'aplicació, sobretot quan diverses persones usuàries hi accedeixen alhora.
 
 ## Disseny de la base de dades
-Abans de començar a implementar l'aplicació, cal dissenyar la base de
-dades seguint aquestes passes:
+Abans de començar a programar, cal dissenyar la base de dades. Un error de disseny
+detectat tard obliga a modificar moltes parts del codi, mentre que corregir-lo sobre el
+paper és immediat.
 
-- __Model relacional__: identificar les entitats del sistema, els seus
-    atributs i les relacions que hi ha entre elles. Definir
-    les __claus primàries__ i __claus foranes__ que garanteixen la
-    integritat referencial entre elles.
-- __Normalització__: revisar l'estructura de les taules per a evitar
-    redundàncies i anomalies.
+El disseny es fa en dues passes:
 
+1. __Model relacional__: identificar les entitats del sistema, els seus atributs i les
+    relacions entre elles, i definir les __claus primàries__ i les __claus foranes__ que
+    garanteixen la integritat referencial.
+2. __Normalització__: revisar l'estructura de les taules per a evitar redundàncies i
+    anomalies en la inserció, la modificació o l'eliminació de dades.
 
 ## Sistemes gestors de bases de dades
-L'aplicació accedirà a __dos sistemes gestors de bases de dades__ diferents,
-cadascun pensat per a un tipus de dades concret:
+L'aplicació ha d'utilitzar __dos sistemes gestors de bases de dades__ (SGBD) diferents,
+cadascun per al tipus de dades a què millor s'adapta. Combinar-los és habitual en les
+aplicacions reals i permet conéixer els avantatges de cada model.
 
-- __:simple-mariadb: MariaDB__: base de dades __relacional__, per a les
-    dades estructurades de l'aplicació que requereixen integritat
-    referencial i consultes complexes (usuaris, comandes, etc.).
-- __:simple-mongodb: MongoDB__: base de dades __NoSQL__ orientada a
-    documents, per a les dades amb una estructura més flexible o canviant
-    (per exemple, registres, historials o continguts sense un esquema fix).
+:simple-mariadb: __MariaDB__ és una base de dades __relacional__. Guarda les dades en taules
+amb una estructura fixa i garanteix la integritat referencial entre elles. Per això, és
+adequada per a les dades principals de l'aplicació, com les persones usuàries, els
+productes o les comandes, que estan molt relacionades entre si i necessiten consultes
+complexes.
+
+:simple-mongodb: __MongoDB__ és una base de dades __NoSQL orientada a documents__. Guarda
+cada registre com un document JSON, que no ha de seguir una estructura fixa. Per això, és
+adequada per a les dades amb una estructura variable o que creixen molt, com els registres
+d'activitat, l'historial de canvis d'una comanda o les valoracions dels productes.
+
+!!! important "Cada equip ha de decidir quines dades de la seua aplicació guarda en MongoDB i justificar per què s'adapten millor a una base de dades orientada a documents."
 
 ## Accés a les dades des del servidor
-Seguint l'[[arquitectura|:material-layers: arquitectura per capes]] del
-servidor, l'accés a la base de dades es realitzarà des de la capa de
-__Persistència__, mitjançant:
+Seguint l'[[arquitectura|:lucide-layers: arquitectura per capes]], l'accés a les dades es
+fa exclusivament des de la capa de __persistència__, que s'organitza en tres tipus de
+classes:
 
-- __Repositoris__: defineixen les operacions disponibles sobre cada entitat
-    (crear, consultar, actualitzar, eliminar), independentment de si les
-    dades es guarden en __:simple-mariadb: MariaDB__ o en
-    __:simple-mongodb: MongoDB__.
-- __DAOs__: implementen els repositoris. Segons el sistema gestor de bases
-    de dades, s'implementaran amb __:simple-spring: Spring JDBC__ (per a
-    executar sentències SQL sobre MariaDB) o amb el __driver de MongoDB__
-    (per a executar consultes sobre documents).
-- __RowMappers__: converteixen cada fila (MariaDB) o document (MongoDB)
-    del resultat d'una consulta en una entitat de domini.
+- __Repositoris__: defineixen les operacions disponibles sobre cada entitat, com crear,
+    consultar, actualitzar o eliminar. Per a la resta de l'aplicació, és indiferent si les
+    dades estan en MariaDB o en MongoDB.
+- __DAO__: implementen l'accés a una base de dades concreta. Els DAO de MariaDB executen
+    sentències SQL amb :simple-spring: __Spring JDBC__, mentre que els de MongoDB executen
+    consultes de documents amb el __driver de MongoDB__.
+- __RowMappers__: converteixen cada resultat d'una consulta en una entitat del domini. En
+    MariaDB, cada resultat és una fila d'una taula, i en MongoDB, un document.
+
+!!! note "El nom _RowMapper_ ve de Spring JDBC, on cada resultat és una fila (_row_). Per a MongoDB s'utilitza el mateix nom per coherència, encara que el que es converteix siga un document."

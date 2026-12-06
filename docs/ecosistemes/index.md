@@ -1,6 +1,6 @@
 ---
 title: Ecosistemes d'aplicacions
-icon: material/hub-outline
+icon: lucide/network
 alias: ecosistemes
 ---
 
@@ -10,14 +10,14 @@ alias: ecosistemes
 *[HTTPS]: Hypertext Transfer Protocol Secure
 *[JSON]: JavaScript Object Notation
 
-# :material-hub-outline: Ecosistemes d'aplicacions
+# :lucide-network: Ecosistemes d'aplicacions
 En el món real, una aplicació web rarament treballa aïllada: una botiga en línia
 consulta l'estoc del seu proveïdor, sol·licita enviaments a una empresa de transport
 i cobra a través d'un banc. Per a reproduir aquesta situació, el projecte s'organitza
 en __ecosistemes__ d'aplicacions que es comuniquen entre elles.
 
 La temàtica és __lliure__: cada ecosistema tria el negoci en què vol treballar.
-Per a inspirar l'elecció, la pàgina [[ecosistemes-exemples|:material-lightbulb-on-outline: Exemples d'ecosistemes]]
+Per a inspirar l'elecció, la pàgina [[ecosistemes-exemples|:lucide-lightbulb: Exemples d'ecosistemes]]
 recull diverses propostes.
 
 ## Equips i ecosistemes
@@ -43,11 +43,11 @@ L'abast de l'aplicació depén de la mida de l'equip. Un equip de 3 persones ha
 d'afegir un mòdul més que un equip de 2, és a dir, una entitat amb els seus casos
 d'ús complets o una integració addicional amb una altra aplicació.
 
-!!! info "La formació dels equips i dels ecosistemes es descriu en [[formacio-grups|:fontawesome-solid-people-group: Formació dels grups]]."
+!!! info "La formació dels equips i dels ecosistemes es descriu en [[formacio-grups|:lucide-users: Formació dels equips]]."
 
 ## Comunicació entre aplicacions
 Les aplicacions d'un ecosistema es comuniquen a través de les seues
-[[estructura-client-servidor|:material-lan-connect: API REST]]. Quan una aplicació
+[[estructura-client-servidor|:lucide-arrow-left-right: API REST]]. Quan una aplicació
 necessita informació d'una altra, el seu servidor fa una petició HTTP al servidor de
 l'altra aplicació, de la mateixa manera que ho fa la interfície web.
 
@@ -112,25 +112,7 @@ El funcionament és el següent:
 3. L'aplicació servidora comprova la clau. Si falta o no és vàlida, respon amb el
     codi `401 Unauthorized`.
 
-```mermaid
-sequenceDiagram
-    actor P as Persona clienta
-    participant BW as Botiga<br/>(interfície web)
-    participant BS as Botiga<br/>(servidor)
-    participant FS as Fàbrica<br/>(servidor)
-    P->>BW: Confirma la compra
-    BW->>BS: POST /api/compres
-    BS->>FS: POST /api/comandes<br/>X-API-Key: 7c1e4b2a-exemple
-    alt Clau vàlida
-        FS-->>BS: 201 Created
-        BS-->>BW: 201 Created
-        BW-->>P: Compra confirmada
-    else Clau absent o no vàlida
-        FS-->>BS: 401 Unauthorized
-        BS-->>BW: Error en crear la comanda
-        BW-->>P: No s'ha pogut confirmar la compra
-    end
-```
+{% include "./ecosistemes/components/_api_key.html" %}
 /// figure-caption | #figure-api-key : Petició entre la botiga i la fàbrica autenticada amb una clau d'API.
 
 En la [figura anterior](#figure-api-key) es pot comprovar que la persona clienta mai no veu la clau:
@@ -141,17 +123,11 @@ només la coneixen els servidors de les dues aplicacions.
 ### Proves de la integració
 Durant el desenvolupament, l'aplicació de l'altre equip pot no estar disponible o
 no estar acabada. Per això, el codi que fa les peticions a altres aplicacions s'ha de
-provar amb [[proves|:material-marker-check: objectes simulats (_mocks_)]] que
+provar amb [[proves|:lucide-flask-conical: objectes simulats (_mocks_)]] que
 emulen les respostes acordades en el contracte.
 
 La integració real entre les aplicacions desplegades és l'objectiu de l'__últim sprint__,
 una vegada totes les aplicacions estan en producció.
 
-```mermaid
-flowchart LR
-    S1["<b>Primer sprint</b><br/>Contracte de l'API"]
-    S2["<b>Sprints intermedis</b><br/>Desenvolupament i proves<br/>amb objectes simulats"]
-    S3["<b>Últim sprint</b><br/>Integració real entre<br/>les aplicacions desplegades"]
-    S1 --> S2 --> S3
-```
+{% include "./ecosistemes/components/_sprints.html" %}
 /// figure-caption: Evolució de la integració al llarg dels sprints.

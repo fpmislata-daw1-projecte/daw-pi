@@ -1,41 +1,48 @@
 ---
-title: Formació dels grups
-icon: fontawesome/solid/people-group
+title: Formació dels equips
+icon: lucide/users
 alias: formacio-grups
 ---
 
-# :fontawesome-solid-people-group: Formació dels grups
-El projecte es realitzarà en __equips de 2 o 3 persones__. Cada equip
-desenvolupa una aplicació, i els equips s'agrupen en
-[[ecosistemes|:material-hub-outline: ecosistemes]] de 2 o 3 equips
-les aplicacions dels quals es connecten entre elles.
+# :lucide-users: Formació dels equips
+El projecte es realitza en __equips de 2 o 3 persones__, i cada equip desenvolupa una
+aplicació. Al seu torn, els equips s'agrupen en
+[[ecosistemes|:lucide-network: ecosistemes]] de 2 o 3 equips, les aplicacions dels
+quals representen negocis relacionats i es connecten entre elles.
 
-## Formació dels grups
-Tant els equips com els ecosistemes seran __assignats pel professorat__,
-no es tracta d'una elecció lliure de l'alumnat. Una vegada format, cada
-ecosistema tria la temàtica en què treballarà.
+## Assignació dels equips i dels ecosistemes
+El __professorat assigna__ tant els equips com els ecosistemes, de manera que no són una
+elecció lliure de l'alumnat. D'aquesta manera, es pot aconseguir que cada equip siga
+equilibrat i que treballe amb persones diferents de les habituals, tal com passa en
+qualsevol empresa.
 
-## Contracte del grup { #contracte }
-Cada grup ha de redactar, a l'inici del projecte, un __contracte de grup__
-que reculla els acords als quals han arribat els seus membres per a
-treballar de manera efectiva, com per exemple:
+Una vegada format l'ecosistema, els seus equips trien junts la temàtica en què treballaran
+i decideixen quina aplicació desenvolupa cada equip.
 
-- La distribució de les tasques i responsabilitats entre els membres.
-- La freqüència i el mitjà de comunicació que utilitzaran.
-- El procediment a seguir en cas de desacord o conflicte.
-- Les conseqüències en cas que algun membre no complisca els acords.
+## Contracte d'equip { #contracte }
+A l'inici del projecte, cada equip ha de redactar un __contracte d'equip__: un document que
+recull els acords als quals han arribat els seus membres per a treballar de manera efectiva.
+Posar per escrit aquestes normes abans de començar evita molts conflictes, perquè cada persona
+sap des del principi què s'espera d'ella.
 
-Aquest contracte __pot ser revisat i modificat pel propi grup__ al llarg
-del projecte, sempre que tots els membres hi estiguen d'acord.
+El contracte ha de tractar, almenys, aquests aspectes:
 
-Tal com s'indica a l'[[avaluacio|:material-clipboard-check: Avaluació]],
-el compliment del contracte es revisarà a cada
-[__Retrospectiva del Sprint__](scrum.md#cerimonies-de-scrum).
+- __Responsabilitats__: com es reparteixen les tasques i les responsabilitats entre els membres.
+- __Comunicació__: amb quina freqüència i per quin mitjà es comunicarà l'equip.
+- __Resolució de conflictes__: quin procediment se seguirà en cas de desacord.
+- __Incompliments__: quines conseqüències tindrà que algun membre no complisca els acords.
 
-## Reassignació de grups
-El __professorat es reserva el dret de desfer o reassignar els grups__
-si ho considera necessari, per exemple, en cas de conflictes greus o
-incompliment reiterat del contracte del grup.
+El mateix equip pot __revisar i modificar el contracte__ al llarg del projecte, sempre que
+tots els seus membres hi estiguen d'acord. Tal com s'indica en
+l'[[avaluacio|:lucide-clipboard-check: Avaluació]], el compliment del contracte
+es revisa en cada [__retrospectiva de l'_sprint___](scrum.md#cerimonies-de-scrum).
 
-Si els problemes persisteixen i no es poden resoldre, __el projecte es
-realitzarà de manera individual__ per la persona o persones afectades.
+!!! note "No s'ha de confondre el contracte d'equip, que regula el funcionament intern de cada equip, amb el [contracte de l'API](../ecosistemes/index.md#contracte-de-lapi), que acorden els equips d'un ecosistema per a connectar les seues aplicacions."
+
+## Reassignació dels equips
+El __professorat es reserva el dret de desfer o reassignar els equips__ si ho considera
+necessari, per exemple, en cas de conflictes greus o d'incompliment reiterat del contracte
+d'equip.
+
+Si els problemes persisteixen i no es poden resoldre, __el projecte es realitzarà de manera
+individual__ per la persona o les persones afectades.

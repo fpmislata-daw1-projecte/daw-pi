@@ -8,7 +8,7 @@ cover:
         - Desenvolupament d'Aplicacions Web
     curs: 2026-2027
 alias: programacio
-icon: material/book
+icon: lucide/book
 ---
 
 *[ABP]: Aprenentatge Basat en Projectes
@@ -208,7 +208,7 @@ Per poder superar el mòdul, l'alumnat haurà de:
 
 ### 7.4. Avaluació contínua
 L'avaluació es realitzarà amb els següents instruments d'avaluació (IA),
-detallats a [[avaluacio|:material-clipboard-check-outline: Avaluació]]:
+detallats a [[avaluacio|:lucide-clipboard-check: Avaluació]]:
 
 - __Rúbriques d'observació__: Avaluaran el treball realitzat per l'alumnat durant el
     desenvolupament de cada sprint (planificació, control de versions i participació).

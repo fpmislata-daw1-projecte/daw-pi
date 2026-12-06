@@ -34,7 +34,7 @@ theme:
   name: material-joapuiib
   icon:
     logo: material/web
-  favicon: material/web
+  favicon: lucide/globe
 
   # Palette toggle for light mode
   palette:
@@ -42,7 +42,7 @@ theme:
       primary: 'teal'
       scheme: default
       toggle:
-        icon: material/weather-sunny
+        icon: lucide/sun
         name: Canvia a mode fosc
 
     # Palette toggle for dark mode
@@ -50,7 +50,7 @@ theme:
       primary: 'teal'
       scheme: slate
       toggle:
-        icon: material/weather-night
+        icon: lucide/moon
         name: Canvia a mode clar
 
   features:

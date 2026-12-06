@@ -1,20 +1,20 @@
 ---
 title: "Programació didàctica"
-icon: material/book
+icon: lucide/book
 ---
 
 # Programació didàctica
 
 <div class="grid cards" markdown>
 
--   :material-web: __DAW: Desenvolupament d'Aplicacions Web__
+-   :lucide-globe: __DAW: Desenvolupament d'Aplicacions Web__
 
     _1r curs. Modalitat presencial_
 
     ---
 
-    :octicons-arrow-right-24: [:material-book: Programació didàctica](./programacio.md)
+    :lucide-arrow-right: [:lucide-book: Programació didàctica](./programacio.md)
 
-    :octicons-arrow-right-24: [[avaluacio]]
+    :lucide-arrow-right: [[avaluacio]]
 
 </div>

@@ -1,8 +1,6 @@
 ---
 title: Inici
-icon: material/home
-hide:
-    - toc
+icon: lucide/house
 landing: true
 ---
 
@@ -10,49 +8,78 @@ landing: true
 CIPFP Mislata · Desenvolupament d'Aplicacions Web
 { .eyebrow }
 
-# :material-web: Projecte Intermodular de 1r de DAW
+# :lucide-globe: Projecte Intermodular de 1r de DAW
 
 Projecte intermodular de 1r de __Desenvolupament d'Aplicacions Web (DAW1)__: disseny i implementació d'una aplicació web completa des de zero.
 { .subtitle }
 
-[Objectius](#objectius){ .md-button .md-button--primary }
-[Calendari](./calendari/index.md){ .md-button }
-[Programació didàctica](./programacio/index.md){ .md-button }
+[:lucide-target: Objectius](#objectius){ .md-button .md-button--primary }
+[:lucide-calendar: Calendari](./calendari/index.md){ .md-button }
+[:lucide-book: Programació didàctica](./programacio/index.md){ .md-button }
 { .actions }
 ///
 
+*[DAW]: Desenvolupament d'Aplicacions Web
+
 ## Descripció
 
-El projecte consisteix en el desenvolupament d'una aplicació web des de zero,
-que proporcionarà als estudiants una oportunitat per integrar i aplicar els coneixements
-adquirits en els diferents mòduls professionals i veure el procés complet d'un desenvolupament d'una aplicació web senzilla.
+El projecte consisteix a desenvolupar __una aplicació web completa des de zero__. És
+l'oportunitat de posar en pràctica, en un mateix treball, els coneixements dels diferents
+mòduls del curs i de viure el procés sencer d'un desenvolupament: des del disseny de la base
+de dades fins a la posada en producció.
 
-Els estudiants treballaran en equips de 2 o 3 persones, amb l'objectiu de fomentar el treball en equip d'una manera col·laborativa i cooperativa,
-la comunicació efectiva i la gestió i resolució de possibles conflictes.
+L'alumnat treballa en __equips de 2 o 3 persones__, i cada equip desenvolupa la seua pròpia
+aplicació. A més, els equips s'agrupen en [[ecosistemes|:lucide-network: ecosistemes]]:
+conjunts de 2 o 3 equips que desenvolupen aplicacions de negocis relacionats, com una botiga
+i la fàbrica que li subministra els productes, i que es comuniquen entre elles.
 
-A més, els equips s'agruparan en [[ecosistemes|:material-hub-outline: ecosistemes]]:
-grups de 2 o 3 equips que desenvolupen aplicacions de negocis relacionats i que es connecten entre elles.
+Cada aplicació està formada per una __base de dades__, un __servidor__ que conté la lògica
+de negoci i una __interfície web__ que utilitzen les persones usuàries. Una vegada
+implementada, l'aplicació s'ha de desplegar en un servidor perquè estiga disponible en un
+entorn real.
 
-El desenvolupament del projecte es portarà a terme mitjançant la metodologia àgil SCRUM i estarà dividit en Sprints,
-en els quals els estudiants hauran d'organitzar-se per tal d'assolir els objectius que s'hagen proposat.
-Al finalitzar cada Sprint es presentaran els avanços realitzats a la resta del grup classe.
-
-El projecte consistirà en la implementació d'un servidor web amb una base de dades i una interfície web,
-que posteriorment haurà de ser desplegat i posat en producció.
+El treball s'organitza amb la metodologia àgil [[scrum|:octicons-iterations-16: Scrum]], és
+a dir, en cicles curts de treball anomenats _sprints_. Al final de cada _sprint_, cada equip
+presenta a la resta de la classe els avanços que ha aconseguit.
 
 ## Objectius
 
-Els objectius del projecte són:
+Més enllà de l'aplicació resultant, el projecte persegueix aquests objectius:
 
-- Desenvolupar habilitats tècniques en el camp del desenvolupament d'aplicacions web.
-- Fomentar el treball en equip d'una manera col·laborativa i cooperativa.
-- Millorar les habilitats de comunicació, negociació i resolució de conflictes mitjançant la interacció amb membres de l'equip i la presentació de resultats.
-- Reconèixer i aplicar com es connecten els continguts dels diferents mòduls professionals en el desenvolupament d'una aplicació.
-- Reconèixer i portar a terme el procés complet del desenvolupament d'una aplicació web senzilla.
+- __Habilitats tècniques__: aplicar les tècniques i les ferramentes del desenvolupament
+    d'aplicacions web en un projecte real.
+- __Visió de conjunt__: reconéixer com es relacionen els continguts dels diferents mòduls
+    i recórrer el procés complet de desenvolupament d'una aplicació web senzilla.
+- __Treball en equip__: col·laborar i coordinar-se amb altres persones, tant dins de l'equip
+    com amb els altres equips de l'ecosistema.
+- __Comunicació__: negociar, resoldre conflictes i presentar els resultats del treball
+    davant d'altres persones.
+
+## Desenvolupament del projecte
+
+El projecte avança en una sèrie d'etapes, cadascuna documentada en una pàgina d'aquest lloc.
+Conéixer-les des del principi ajuda a entendre per què es demana cada cosa i en quin moment:
+
+1. __Formació dels equips__: el professorat forma els equips i els agrupa en ecosistemes.
+    Cada equip redacta un contracte d'equip amb les seues normes de funcionament.
+    Vegeu [[formacio-grups|:lucide-users: Formació dels equips]].
+2. __Elecció de la temàtica__: els equips de cada ecosistema trien el negoci en què treballaran
+    i decideixen quina aplicació desenvolupa cada equip.
+    Vegeu [[ecosistemes-exemples|:lucide-lightbulb: Exemples d'ecosistemes]].
+3. __Contracte de l'API__: els equips de l'ecosistema acorden com es comunicaran les seues
+    aplicacions, perquè cada equip sàpiga què pot demanar a la resta abans de programar.
+    Vegeu [[ecosistemes|:lucide-network: Ecosistemes d'aplicacions]].
+4. __Desenvolupament per _sprints___: cada equip dissenya i implementa la seua aplicació
+    seguint les pràctiques de [[scrum|:octicons-iterations-16: Scrum]] i del
+    [[control-versions|:lucide-git-branch: control de versions]].
+5. __Integració__: una vegada les aplicacions funcionen per separat, es connecten entre elles
+    per mitjà de les API acordades.
+6. __Desplegament__: cada equip posa la seua aplicació en producció.
+    Vegeu [[desplegament|:lucide-cloud-upload: Desplegament]].
 
 ## Tecnologies
 
-La implementació del projecte es durà a terme amb les següents tecnologies i llibreries:
+El projecte es desenvolupa amb les tecnologies i ferramentes següents:
 
 /// html | div.grid.cards
 - :material-language-java:{ .lg .middle } __[Java][java]__
@@ -103,11 +130,17 @@ La implementació del projecte es durà a terme amb les següents tecnologies i 
 
     Plataforma per a desenvolupar, desplegar i executar aplicacions en contenidors.
 
+- :simple-proxmox:{ .lg .middle } __[Proxmox][proxmox]__
+
+    ---
+
+    Plataforma de virtualització del centre on es desplega l'aplicació.
+
 - :material-aws:{ .lg .middle } __[Amazon Web Services][aws]__
 
     ---
 
-    Plataforma en el núvol on desplegar l'aplicació.
+    Plataforma en el núvol on desplegar l'aplicació com a ampliació.
 
 - :simple-git:{ .lg .middle } __[Git][git]__
 
@@ -125,7 +158,7 @@ La implementació del projecte es durà a terme amb les següents tecnologies i 
 
     ---
 
-    Eina de seguiment de tasques i organització del projecte.
+    Ferramenta de seguiment de les tasques i d'organització del projecte.
 ///
 
 [java]: https://www.java.com/
@@ -137,18 +170,23 @@ La implementació del projecte es durà a terme amb les següents tecnologies i 
 [mariadb]: https://mariadb.org/
 [mongodb]: https://www.mongodb.com/
 [docker]: https://www.docker.com/
+[proxmox]: https://www.proxmox.com/
 [aws]: https://aws.amazon.com/
 [git]: https://git-scm.com/
 [github]: https://github.com
 [github-projects]: https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
 
-## Tasques
+## Requeriments mínims
 
-La implementació de l'aplicació ha de seguir uns requeriments mínims:
+Independentment de la temàtica triada, cada aplicació ha de complir uns requeriments mínims,
+que són els que es tenen en compte en l'[[avaluacio|:lucide-clipboard-check: avaluació]]:
 
-- Dissenyar i implementar una base de dades relacional.
-- Implementar una arquitectura de capes per a l'aplicació.
-- Realitzar proves unitàries i d'integració dels diferents components de l'aplicació.
-- Proporcionar una interfície web amb un disseny modern i responsiu.
-- Treballar col·laborativament utilitzant estratègies de ramificació amb Git.
-- Desplegar l'aplicació en un servidor web en el núvol.
+- __Base de dades__: dissenyar i implementar una base de dades relacional en
+    :simple-mariadb: MariaDB i utilitzar :simple-mongodb: MongoDB per a les dades amb una
+    estructura més flexible.
+- __Arquitectura__: organitzar el servidor en una arquitectura per capes.
+- __Proves__: escriure proves unitàries i d'integració dels components de l'aplicació.
+- __Interfície web__: oferir una interfície web amb un disseny modern i responsiu.
+- __Integració__: comunicar l'aplicació amb almenys una altra aplicació de l'ecosistema.
+- __Control de versions__: treballar en equip amb una estratègia de ramificació de Git.
+- __Desplegament__: desplegar l'aplicació en el servidor :simple-proxmox: Proxmox del centre.

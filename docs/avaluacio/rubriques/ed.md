@@ -1,20 +1,20 @@
 ---
 title: Entorns de desenvolupament
-# icon: fontawesome/solid/laptop-code
+icon: lucide/laptop-minimal-check
 alias: rubriques-ed
 ---
 *[DAO]: Data Access Object
 *[CI]: Continuous Integration
 
-# Entorns de desenvolupament
+# :lucide-laptop-minimal-check: Entorns de desenvolupament
 
 En aquesta pàgina és detallen les rúbriques tècniques o específiques del mòdul d'__Entorns de Desenvolupament__,
 on es treballaran els següents aspectes:
 
 - Diagrama UML de casos d'ús.
-- [:material-source-branch-check: Control de versions][control-versions]
-- [:material-marker-check: Proves del programari][proves]
-- [:fontawesome-solid-gears: Automatització][automatitzacio]
+- [:lucide-git-branch: Control de versions][control-versions]
+- [:lucide-flask-conical: Proves del programari][proves]
+- [:lucide-workflow: Automatització][automatitzacio]
 
 [control-versions]: ../../gestio/control_versions.md
 [proves]: ../../implementacio/proves.md
@@ -23,8 +23,8 @@ on es treballaran els següents aspectes:
 Podeu consultar com s'integra la qualificació de cada rúbrica a la qualificació del mòdul
 en els següents documents:
 
-- [:material-book: Programació didàctica][didactica]
-- [:material-book-plus-multiple: Annex 1: Avaluació dels blocs de competència][annex1]
+- [:lucide-book: Programació didàctica][didactica]
+- [:lucide-book-plus: Annex 1: Avaluació dels blocs de competència][annex1]
 
 [didactica]: https://joapuiib.github.io/daw-ed/programacio/daw1/programacio/
 [annex1]: https://joapuiib.github.io/daw-ed/programacio/daw1/a1_avaluacio/

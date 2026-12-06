@@ -1,6 +1,7 @@
 ---
 title: Llenguatge de marques i sistemes de gestió de la informació
+icon: lucide/code-xml
 alias: rubriques-llmq
 ---
-# Llenguatge de marques i sistemes de gestió de la informació
+# :lucide-code-xml: Llenguatge de marques i sistemes de gestió de la informació
 

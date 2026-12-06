@@ -1,95 +1,100 @@
 ---
 title: Control de versions
-icon: material/source-branch-check
+icon: lucide/git-branch
 alias: control-versions
 ---
 
-# :material-source-branch-check: Control de versions
-Utilitzar un __sistema de control de versions__ d'una manera estructurada i ordenada
-és una pràctica imprescindible per a qualsevol projecte de programació,
-sobretot si participen més d'una persona.
+*[PR]: Pull Request
 
+# :lucide-git-branch: Control de versions
+Un __sistema de control de versions__ guarda l'historial de tots els canvis del codi i
+permet que diverses persones treballen alhora sobre el mateix projecte sense trepitjar-se.
+Ara bé, perquè siga realment útil en equip, s'ha d'utilitzar d'una manera estructurada,
+seguint unes normes que tots els membres coneguen i respecten.
 
 ## Ferramentes
-En aquest projecte utilitzarem les següents ferramentes per al control de versions:
+El control de versions del projecte es fa amb dues ferramentes complementàries:
 
-- [:simple-git: Git][git]: sistema de control de versions distribuït.
-- [:simple-github: GitHub][github]: plataforma d'allotjament de repositoris de Git.
+- __[:simple-git: Git][git]__: el sistema de control de versions distribuït, que s'utilitza
+    en l'ordinador de cada membre de l'equip.
+- __[:simple-github: GitHub][github]__: la plataforma que allotja el repositori compartit
+    i que afig funcionalitats de col·laboració, com les _Pull Requests_.
 
 [git]: https://git-scm.com/
 [github]: https://github.com/
 
-
 ## Estratègia de ramificació
-El desenvolupament del projecte es farà seguint una estratègia de ramificació
-que proporcionarà un flux de treball ordenat i estructurat.
+Una __estratègia de ramificació__ és un conjunt de normes que indica quines branques
+existeixen en el repositori, per a què serveix cadascuna i com s'integren els canvis
+d'unes en les altres. Seguir-ne una evita que el codi en desenvolupament es barege amb
+el codi que ja funciona.
 
-Aquesta estratègia es basa en la creació de branques per a diferents propòsits:
+El projecte utilitza les branques següents:
 
-- __Branca principal `main`__: Conté el codi estable que ha segut publicat.
-- __Branca de desenvolupament `develop`__: Conté la versió més actualitzada del codi,
-    però que encara no ha sigut publicada.
-- __Branques de funcionalitats `feature/*`__: Cada funcionalitat nova es desenvolupa en una branca pròpia.
+- __Branca principal (`main`)__: conté el codi estable que ja s'ha publicat.
+- __Branca de desenvolupament (`develop`)__: conté la versió més actualitzada del codi,
+    que encara no s'ha publicat.
+- __Branques de funcionalitat (`feature/*`)__: cada funcionalitat nova es desenvolupa en
+    una branca pròpia, creada a partir de `develop`. Segons la naturalesa del canvi, es
+    poden utilitzar altres prefixos, com `fix/` per a la correcció d'errors.
+- __Branques de publicació (`release/*`)__: branques temporals per a preparar la
+    publicació d'una nova versió, tal com es descriu en
+    [Publicació d'una versió](#publicacio-duna-versio).
 
-    Depenent de la naturalesa del canvis, es pot optar per utilitzar diferents prefixes: `feature/`, `fix/`, etc.
-
-- __Branques de publicació `release/*`__: Branca temporal per a preparar la publicació d'una nova versió.
-
-[estrategies-ramificacio]: https://joapuiib.github.io/curs-git/apunts/05_estrategies/01_estrategies_ramificacio/
-
-El mètode per integrar les branques de funcionalitats es realitzarà mitjançant
-un `merge --squash` per a mantenir l'historial de commits net i ordenat.
+Les branques de funcionalitat s'integren en `develop` amb un __`merge --squash`__, que
+agrupa tots els _commits_ de la branca en un de sol. D'aquesta manera, l'historial de
+`develop` conté un _commit_ per funcionalitat i resulta molt més fàcil de llegir.
 
 ![Fusió de branques en un sol commit](img/merge_squash.png)
-/// figure-caption
-Fusió de branques mitjançant `merge --squash`.
-///
+/// figure-caption: Fusió de branques amb `merge --squash`.
 
-Podeu consultar el flux de treball complet en els apunts [Estratègies de ramificació][estrategies-ramificacio].
+!!! info "El flux de treball complet s'explica en els apunts [:lucide-external-link: Estratègies de ramificació](https://joapuiib.github.io/curs-git/apunts/05_estrategies/01_estrategies_ramificacio/) – Curs de Git"
 
+## _Pull Requests_
+Una __:lucide-git-pull-request: _Pull Request___ és una sol·licitud, feta en GitHub, per a
+integrar els canvis d'una branca en una altra. La seua principal avantatja és que, abans de
+la integració, la resta de l'equip pot revisar els canvis, comentar-los i demanar
+correccions.
 
-## Pull Requests
-Dins de l'àmbit de gestió del projectes, :simple-github: GitHub proporciona una funcionalitat
-anomenada __:material-source-pull: Pull Request__ que permet sol·licitar la integració de canvis d'una branca
-a una altra.
+Per a garantir que totes les integracions passen per aquesta revisió, el repositori s'ha
+de configurar amb aquestes regles de protecció per a `main` i `develop`:
 
-Podeu consultar els apunts [Pull Requests][pull-requests] per a més informació.
+- ___Pull Request_ obligatòria__: no es poden fer _commits_ directament en `main` ni en
+    `develop`; els canvis només s'hi poden integrar per mitjà d'una _Pull Request_.
+- __Revisió obligatòria__: una _Pull Request_ no es pot fusionar fins que almenys un altre
+    membre de l'equip l'ha revisada i aprovada.
+- __Historial lineal__: no es permeten _commits_ de fusió que trenquen la linealitat de
+    l'historial.
+- __Només `merge --squash`__: la resta de mètodes d'integració queden deshabilitats.
 
-[pull-requests]: https://joapuiib.github.io/curs-git/apunts/06_projectes/02_forks/#pull-requests
-
-!!! tip
-    És recomanable configurar el repositori per a requerir els següents aspectes:
-
-    - __Pull Request requerida__: No es permetrà fer commits directament a la branca principal ni de desenvolupament,
-        que sols podran integrar canvis mitjançant Pull Requests.
-    - __Revisió requerida__: La Pull Request no es podrà fusionar fins que
-        __l'altre membre de l'equip__ l'haja revisada i aprovada.
-    - __Història lineal__: No es permetran commits amb història no lineal.
-    - __Integració `merge --squash`__: Deshabilitar els altres mètodes d'integració en les Pull Requests.
+!!! info "Les _Pull Requests_ s'expliquen amb més detall en els apunts [:lucide-external-link: Pull Requests](https://joapuiib.github.io/curs-git/apunts/06_projectes/02_forks/#pull-requests) – Curs de Git"
 
 ## Flux de treball
-El __flux de treball__ que seguirem en el desenvolupament del projecte és
-el següent:
+El flux de treball per a desenvolupar cada funcionalitat combina les branques i les
+_Pull Requests_ descrites abans. Obrir la _Pull Request_ com a esborrany des del principi
+permet que la resta de l'equip veja en què s'està treballant, encara que no estiga acabat.
 
-1. __Crear una branca `feature/*`__ per a cada nova funcionalitat,
-    amb un nom significatiu i descriptiu.
-1. Començar a desenvolupar la funcionalitat en la branca corresponent (fer almenys un commit).
-1. Obrir una __:material-source-pull: Pull Request__ de la branca de la funcionalitat a la branca `develop`
-    com a __:octicons-git-pull-request-draft-24: Esborrany o *Draft*__.
+1. Crea una branca `feature/*` a partir de `develop`, amb un nom que descriga la funcionalitat.
+2. Fes almenys un _commit_ en la branca.
+3. Obri una _Pull Request_ de la branca cap a `develop` en estat
+    __:lucide-git-pull-request-draft: Esborrany (_Draft_)__. Indica un títol
+    significatiu, una descripció clara dels canvis i assigna-te-la.
+4. Continua fent tots els _commits_ necessaris per a completar la funcionalitat.
+5. Si `develop` ha avançat mentrestant, fusiona `develop` en la teua branca i resol els
+    conflictes que apareguen.
+6. Canvia l'estat de la _Pull Request_ a __A punt per a revisió (_Ready for review_)__.
+7. Espera que les [[automatitzacio|:lucide-workflow: tasques automatitzades]]
+    s'executen correctament. Si falla alguna, corregeix els errors amb nous _commits_ i
+    torna a esperar.
+8. Quan un altre membre de l'equip haja aprovat la _Pull Request_, integra-la en `develop`
+    amb un __`merge --squash`__.
 
-    - Especifiqueu un __títol__ significatiu.
-    - Indiqueu una __descripció__ clara i concisa dels canvis realitzats.
-    - Assigneu-se com a __responsable__.
+## Publicació d'una versió
+Quan `develop` conté un conjunt de funcionalitats que es vol publicar, normalment al final
+d'un _sprint_, es crea una branca `release/*` a partir de `develop`. En aquesta branca
+només es fan els últims ajustos, com corregir errors o actualitzar el número de versió.
 
-1. Realitzar tants commits com siga necessari per a completar la funcionalitat.
-1. Si la branca no està actualitzada amb `develop`, fusiona `develop` en la branca de la funcionalitat
-    i resol els conflictes si n'hi ha.
-1. Canviar l'estat de la :material-source-pull: Pull Request a __A punt per a revisió (*Ready for review*)__.
-1. Esperar a que les [:fontawesome-solid-gears: tasques automatitzades][automatitzacio]
-    s'executen correctament.
-
-    - En cas de d'error, corregir els errors amb nous commits i repetir aquest pas.
-
-1. Finalment, integrar la funcionalitat en la branca de desenvolupament mitjançant un __`merge --squash`__.
-
-[automatitzacio]: ../implementacio/automatitzacio.md
+Una vegada preparada, la branca `release/*` s'integra en `main` per mitjà d'una
+_Pull Request_, i es crea un [[eines|:lucide-package: llançament (_release_)]] amb la
+nova versió. Els ajustos fets en la branca de publicació també s'han d'integrar en `develop`,
+perquè no es perden en les versions següents.

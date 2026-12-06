@@ -1,9 +1,9 @@
 ---
 title: Avaluació
-icon: material/clipboard-check-outline
+icon: lucide/clipboard-check
 alias: avaluacio
 ---
-# :material-clipboard-check-outline: Avaluació
+# :lucide-clipboard-check: Avaluació
 
 ## Instruments d'avaluació
 L'avaluació del projecte es realitzarà utilitzant els següents instruments d'avaluació:

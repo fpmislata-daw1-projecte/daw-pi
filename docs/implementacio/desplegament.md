@@ -1,32 +1,42 @@
 ---
 title: Desplegament
-icon: material/cloud-upload
+icon: lucide/cloud-upload
 alias: desplegament
 ---
 
-# :material-cloud-upload: Desplegament
-Una vegada implementada l'aplicació, cal __desplegar-la__ en un servidor
+*[AWS]: Amazon Web Services
+
+# :lucide-cloud-upload: Desplegament
+Una aplicació que només funciona en l'ordinador de l'equip de desenvolupament no és útil
+per a ningú més. El __desplegament__ és el procés d'instal·lar l'aplicació en un servidor
 perquè estiga disponible i es puga utilitzar en un entorn real.
 
-## Servidors de desplegament
-L'aplicació es desplegarà utilitzant __:simple-docker: Docker__ per a
-empaquetar i executar l'aplicació (servidor, base de dades, etc.) de manera
-aïllada i reproduïble, en els següents servidors:
+En el projecte, el desplegament també és imprescindible per a la integració de
+l'[[ecosistemes|:lucide-network: ecosistema]]: les aplicacions dels altres equips
+només poden fer peticions a la teua si està desplegada i accessible.
 
-- __:simple-proxmox: Proxmox__: servidor virtualitzat allotjat al
-    __CIPFP Mislata__. Aquest és el servidor de desplegament requerit
-    per al projecte.
-- __:material-aws: Amazon Web Services (AWS)__: com a __ampliació__, una
-    vegada l'aplicació funcione correctament en Proxmox, es pot desplegar
-    també en AWS, per a practicar el desplegament en un entorn de núvol
-    públic.
+## Docker
+L'aplicació es desplega amb __:simple-docker: Docker__, que empaqueta cada part de
+l'aplicació (el servidor, les bases de dades, etc.) en un __contenidor__: un entorn aïllat
+que inclou tot el que la part necessita per a funcionar.
+
+El principal avantatge de Docker és que l'aplicació s'executa igual en qualsevol màquina.
+Així s'evita el problema clàssic de l'aplicació que funciona en l'ordinador d'un membre de
+l'equip però no en el servidor.
+
+## Servidors de desplegament
+El desplegament es fa en dues fases:
+
+- __:simple-proxmox: Proxmox__: el servidor virtualitzat allotjat al __CIPFP Mislata__.
+    És el __servidor de desplegament obligatori__ del projecte.
+- __:material-aws: Amazon Web Services (AWS)__: com a __ampliació__, una vegada
+    l'aplicació funciona correctament en Proxmox, es pot desplegar també en AWS per a
+    practicar el desplegament en un núvol públic.
 
 ## Desplegament automatitzat
-El desplegament es pot incloure com una tasca més dins de
-l'[[automatitzacio|:fontawesome-solid-gears: automatització]] del projecte,
-utilitzant :octicons-play-16: GitHub Actions per a publicar automàticament
-una nova versió de l'aplicació en el servidor cada vegada que es crea un nou
-[:material-tray-arrow-up: Llançament (_Release_)][releases], seguint les
-pràctiques de __CI/CD__.
-
-[releases]: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+El desplegament es pot afegir com una tasca més de
+l'[[automatitzacio|:lucide-workflow: automatització]] del projecte. Amb
+:lucide-circle-play: GitHub Actions, l'aplicació es pot publicar automàticament en el
+servidor cada vegada que es crea un nou
+[[eines|:lucide-package: llançament (_release_)]], seguint les pràctiques de
+desplegament continu.

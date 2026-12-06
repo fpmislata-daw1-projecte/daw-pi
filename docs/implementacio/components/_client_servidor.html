@@ -1,0 +1,66 @@
+<div class="dg">
+<svg viewBox="0 0 800 440" role="img" aria-labelledby="cs-title cs-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="cs-title">Estructura d'una aplicació client-servidor</title>
+  <desc id="cs-desc">Tres tipus de clients (un navegador, una aplicació mòbil i una altra aplicació de l'ecosistema) envien peticions HTTP a l'API REST del servidor i reben respostes en JSON. El servidor accedeix a les bases de dades MariaDB i MongoDB.</desc>
+  <defs>
+    <marker id="cs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Clients -->
+  <g class="dg--blue">
+    <rect class="dg-box" x="50" y="30" width="200" height="66" rx="10"/>
+    <text class="dg-text dg-text--strong" x="150" y="58" text-anchor="middle">Navegador</text>
+    <text class="dg-text--small" x="150" y="78" text-anchor="middle">HTML · CSS · TypeScript</text>
+  </g>
+  <g class="dg--blue">
+    <rect class="dg-box dg-box--dashed" x="300" y="30" width="200" height="66" rx="10"/>
+    <text class="dg-text dg-text--strong" x="400" y="58" text-anchor="middle">Aplicació mòbil</text>
+    <text class="dg-text--small" x="400" y="78" text-anchor="middle">altres clients possibles</text>
+  </g>
+  <g class="dg--orange">
+    <rect class="dg-box" x="550" y="30" width="200" height="66" rx="10"/>
+    <text class="dg-text dg-text--strong" x="650" y="58" text-anchor="middle">Una altra aplicació</text>
+    <text class="dg-text--small" x="650" y="78" text-anchor="middle">servidor de l'ecosistema</text>
+  </g>
+
+  <!-- Peticions i respostes -->
+  <line class="dg-line dg-line--flow" x1="135" y1="100" x2="135" y2="184" marker-end="url(#cs-arrow)"/>
+  <line class="dg-line dg-line--flow" x1="165" y1="186" x2="165" y2="102" marker-end="url(#cs-arrow)"/>
+  <text class="dg-label" x="125" y="148" text-anchor="end">petició HTTP</text>
+  <text class="dg-label" x="175" y="148">resposta JSON</text>
+
+  <line class="dg-line dg-line--flow" x1="385" y1="100" x2="385" y2="184" marker-end="url(#cs-arrow)"/>
+  <line class="dg-line dg-line--flow" x1="415" y1="186" x2="415" y2="102" marker-end="url(#cs-arrow)"/>
+
+  <line class="dg-line dg-line--flow" x1="635" y1="100" x2="635" y2="184" marker-end="url(#cs-arrow)"/>
+  <line class="dg-line dg-line--flow" x1="665" y1="186" x2="665" y2="102" marker-end="url(#cs-arrow)"/>
+
+  <!-- Servidor -->
+  <g class="dg--green">
+    <rect class="dg-box" x="50" y="190" width="700" height="110" rx="12"/>
+    <path class="dg-box-header" d="M50 202 a12 12 0 0 1 12 -12 h676 a12 12 0 0 1 12 12 v24 h-700 z"/>
+    <text class="dg-header-text" x="400" y="213" text-anchor="middle">API REST</text>
+    <text class="dg-text dg-text--strong" x="400" y="256" text-anchor="middle">Servidor</text>
+    <text class="dg-text--small" x="400" y="278" text-anchor="middle">Spring · lògica de negoci</text>
+  </g>
+
+  <!-- Bases de dades -->
+  <line class="dg-line" x1="270" y1="304" x2="270" y2="350" marker-start="url(#cs-arrow)" marker-end="url(#cs-arrow)"/>
+  <text class="dg-label" x="282" y="332">SQL</text>
+  <line class="dg-line" x1="530" y1="304" x2="530" y2="350" marker-start="url(#cs-arrow)" marker-end="url(#cs-arrow)"/>
+  <text class="dg-label" x="542" y="332">documents</text>
+
+  <g class="dg--purple">
+    <path class="dg-box" d="M210 362 V412 A60 10 0 0 0 330 412 V362"/>
+    <ellipse class="dg-box" cx="270" cy="362" rx="60" ry="10"/>
+    <text class="dg-text" x="270" y="396" text-anchor="middle">MariaDB</text>
+  </g>
+  <g class="dg--purple">
+    <path class="dg-box" d="M470 362 V412 A60 10 0 0 0 590 412 V362"/>
+    <ellipse class="dg-box" cx="530" cy="362" rx="60" ry="10"/>
+    <text class="dg-text" x="530" y="396" text-anchor="middle">MongoDB</text>
+  </g>
+</svg>
+</div>

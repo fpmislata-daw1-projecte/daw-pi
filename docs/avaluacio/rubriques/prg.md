@@ -1,6 +1,7 @@
 ---
 title: Programació
+icon: lucide/braces
 alias: rubriques-prg
 ---
-# Programació
+# :lucide-braces: Programació
 

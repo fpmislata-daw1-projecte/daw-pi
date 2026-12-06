@@ -1,9 +1,9 @@
 ---
 title: Calendari
-icon: material/calendar
+icon: lucide/calendar
 alias: calendari
 ---
-# :material-calendar: Calendari
+# :lucide-calendar: Calendari
 
 !!! warning "Aquest calendari és provisional i pot ser modificat."
 

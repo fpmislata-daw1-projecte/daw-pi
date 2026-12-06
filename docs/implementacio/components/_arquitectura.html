@@ -1,0 +1,93 @@
+<div class="dg">
+<svg viewBox="0 0 800 600" role="img" aria-labelledby="arq-title arq-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="arq-title">Arquitectura per capes del servidor</title>
+  <desc id="arq-desc">La petició HTTP arriba als controladors, que criden un servei de la capa de domini. El servei crida un repositori de la capa de persistència, que utilitza un DAO per a MariaDB o un DAO per a MongoDB. Les entitats pertanyen a la capa de domini. La resposta torna en JSON pel mateix camí.</desc>
+  <defs>
+    <marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Franges de les capes -->
+  <rect class="dg-band" x="20" y="50" width="760" height="100" rx="14"/>
+  <rect class="dg-band" x="20" y="165" width="760" height="120" rx="14"/>
+  <rect class="dg-band" x="20" y="300" width="760" height="195" rx="14"/>
+
+  <!-- Petició i resposta -->
+  <line class="dg-line dg-line--flow" x1="455" y1="6" x2="455" y2="68" marker-end="url(#arq-arrow)"/>
+  <line class="dg-line dg-line--flow" x1="485" y1="70" x2="485" y2="8" marker-end="url(#arq-arrow)"/>
+  <text class="dg-label" x="445" y="36" text-anchor="end">petició HTTP</text>
+  <text class="dg-label" x="495" y="36">resposta JSON</text>
+
+  <!-- Capa de controladors -->
+  <text class="dg-band-title" x="44" y="94">Controladors</text>
+  <text class="dg-band-subtitle" x="44" y="114">rutes de l'API REST</text>
+  <g class="dg--blue">
+    <rect class="dg-box dg-box--strong" x="340" y="72" width="260" height="56" rx="10"/>
+    <text class="dg-text dg-text--strong" x="470" y="98" text-anchor="middle">Controladors</text>
+    <text class="dg-text--small" x="470" y="116" text-anchor="middle">reben la petició i retornen la resposta</text>
+  </g>
+
+  <line class="dg-line" x1="455" y1="130" x2="455" y2="183" marker-end="url(#arq-arrow)"/>
+  <line class="dg-line" x1="485" y1="183" x2="485" y2="130" marker-end="url(#arq-arrow)"/>
+
+  <!-- Capa de domini -->
+  <text class="dg-band-title" x="44" y="214">Domini</text>
+  <text class="dg-band-subtitle" x="44" y="234">lògica de negoci</text>
+  <g class="dg--orange">
+    <rect class="dg-box" x="340" y="185" width="260" height="80" rx="10"/>
+    <path class="dg-box-header" d="M340 195 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v18 h-260 z"/>
+    <text class="dg-header-text" x="470" y="204" text-anchor="middle">«interfície» Servei</text>
+    <text class="dg-text" x="470" y="245" text-anchor="middle">Implementació del servei</text>
+  </g>
+  <g class="dg--orange">
+    <rect class="dg-box dg-box--dashed" x="625" y="195" width="140" height="60" rx="10"/>
+    <text class="dg-text dg-text--strong" x="695" y="221" text-anchor="middle">Entitats</text>
+    <text class="dg-text--small" x="695" y="240" text-anchor="middle">objectes de negoci</text>
+  </g>
+
+  <line class="dg-line" x1="455" y1="267" x2="455" y2="323" marker-end="url(#arq-arrow)"/>
+  <line class="dg-line" x1="485" y1="323" x2="485" y2="267" marker-end="url(#arq-arrow)"/>
+
+  <!-- Capa de persistència -->
+  <text class="dg-band-title" x="44" y="350">Persistència</text>
+  <text class="dg-band-subtitle" x="44" y="370">accés a les dades</text>
+  <g class="dg--green">
+    <rect class="dg-box" x="340" y="325" width="260" height="80" rx="10"/>
+    <path class="dg-box-header" d="M340 335 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v18 h-260 z"/>
+    <text class="dg-header-text" x="470" y="344" text-anchor="middle">«interfície» Repositori</text>
+    <text class="dg-text" x="470" y="385" text-anchor="middle">Implementació del repositori</text>
+  </g>
+
+  <line class="dg-line" x1="430" y1="407" x2="360" y2="425" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"/>
+  <line class="dg-line" x1="510" y1="407" x2="580" y2="425" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"/>
+
+  <g class="dg--green">
+    <rect class="dg-box" x="250" y="428" width="200" height="54" rx="10"/>
+    <text class="dg-text dg-text--strong" x="350" y="452" text-anchor="middle">DAO de MariaDB</text>
+    <text class="dg-text--small" x="350" y="470" text-anchor="middle">Spring JDBC · RowMapper</text>
+  </g>
+  <g class="dg--green">
+    <rect class="dg-box" x="490" y="428" width="200" height="54" rx="10"/>
+    <text class="dg-text dg-text--strong" x="590" y="452" text-anchor="middle">DAO de MongoDB</text>
+    <text class="dg-text--small" x="590" y="470" text-anchor="middle">driver de MongoDB</text>
+  </g>
+
+  <!-- Bases de dades -->
+  <line class="dg-line" x1="350" y1="486" x2="350" y2="522" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"/>
+  <text class="dg-label" x="362" y="510">SQL</text>
+  <line class="dg-line" x1="590" y1="486" x2="590" y2="522" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"/>
+  <text class="dg-label" x="602" y="510">documents</text>
+
+  <g class="dg--purple">
+    <path class="dg-box" d="M290 534 V580 A60 10 0 0 0 410 580 V534"/>
+    <ellipse class="dg-box" cx="350" cy="534" rx="60" ry="10"/>
+    <text class="dg-text" x="350" y="566" text-anchor="middle">MariaDB</text>
+  </g>
+  <g class="dg--purple">
+    <path class="dg-box" d="M530 534 V580 A60 10 0 0 0 650 580 V534"/>
+    <ellipse class="dg-box" cx="590" cy="534" rx="60" ry="10"/>
+    <text class="dg-text" x="590" y="566" text-anchor="middle">MongoDB</text>
+  </g>
+</svg>
+</div>

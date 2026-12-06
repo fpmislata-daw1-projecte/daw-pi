@@ -1,20 +1,25 @@
 ---
 title: Exemples d'ecosistemes
-icon: material/lightbulb-on-outline
+icon: lucide/lightbulb
 alias: ecosistemes-exemples
 ---
 
-# :material-lightbulb-on-outline: Exemples d'ecosistemes
-Aquesta pàgina recull diverses propostes d'[[ecosistemes|:material-hub-outline: ecosistemes]]
+# :lucide-lightbulb: Exemples d'ecosistemes
+Aquesta pàgina recull diverses propostes d'[[ecosistemes|:lucide-network: ecosistemes]]
 per a inspirar l'elecció de la temàtica. No són tancades: cada ecosistema pot adaptar-les,
 combinar-les o proposar-ne una de nova.
 
-Cada proposta descriu les aplicacions que la formen, què gestiona cada una i com es
-connecten entre elles. En els diagrames, cada fletxa indica __quina aplicació fa la
-petició__ a quina altra, i l'etiqueta descriu per a què. Totes les propostes estan pensades
-per a 3 equips, però també inclouen una versió reduïda per a ecosistemes de 2 equips.
+Cada proposta descriu les aplicacions que la formen i què gestiona cadascuna. A
+continuació, recull __totes les comunicacions possibles__ entre les aplicacions, en els
+dos sentits. No cal implementar-les totes: cada ecosistema tria les que vol incloure en el
+seu contracte de l'API, sempre que cada aplicació complisca els
+[requisits d'integració](index.md#requisits-dintegracio).
 
-!!! important "En la versió de 2 equips, cada aplicació també ha de cridar l'altra: no n'hi ha prou que una aplicació faça peticions i l'altra només responga."
+En els diagrames, cada fletxa indica __quina aplicació fa la petició__ a quina altra, i
+l'etiqueta descriu per a què. Totes les propostes estan pensades per a 3 equips, però
+també inclouen una versió reduïda per a ecosistemes de 2 equips.
+
+!!! important "Moltes comunicacions necessiten identificar el mateix element en les dues aplicacions, com una persona, una comanda o un producte. El contracte de l'API ha de fixar quin identificador comú s'utilitza en cada cas, per exemple, el correu electrònic d'una persona o el codi d'un producte."
 
 ## Cadena de producció
 Aquesta proposta és la més genèrica, ja que reprodueix el recorregut d'un producte
@@ -24,21 +29,29 @@ des que es fabrica fins que arriba a la persona compradora. Està formada per tr
 - __Productor__: fabrica els productes a partir de matèries primeres i en controla l'estoc.
 - __Transport__: porta el producte a la botiga o a la persona clienta i en fa el seguiment.
 
-La Botiga fa les comandes al Productor. Quan la comanda està fabricada, el Productor
-avisa la Botiga i sol·licita l'enviament al Transport. Finalment, la Botiga mostra
-a la persona clienta el número de seguiment de l'enviament.
+El recorregut principal comença quan la Botiga fa una comanda al Productor. Quan la
+comanda està fabricada, el Productor avisa la Botiga i sol·licita l'enviament al Transport.
+Finalment, el Transport avisa la Botiga quan entrega el producte.
 
-```mermaid
-flowchart LR
-    B["Botiga"] -- "crea comandes" --> P["Productor"]
-    P -- "avisa que està llesta" --> B
-    P -- "sol·licita l'enviament" --> T["Transport"]
-    B -- "consulta el seguiment" --> T
-```
-/// figure-caption: Connexions de l'ecosistema de cadena de producció.
+{% include "./ecosistemes/components/_exemple_1.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de cadena de producció.
 
-__Versió de 2 equips__: Botiga i Productor. La Botiga fa comandes al Productor i
-el Productor avisa la Botiga quan cada comanda està fabricada.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Botiga → Productor | Consulta el catàleg del Productor, amb els productes disponibles i els seus preus. |
+    | Botiga → Productor | Crea una comanda. |
+    | Botiga → Productor | Cancel·la una comanda que encara no s'ha començat a fabricar. |
+    | Productor → Botiga | Avisa que una comanda està fabricada i llesta per a enviar. |
+    | Productor → Botiga | Avisa d'un retard en la fabricació, per exemple, per falta de materials. |
+    | Productor → Transport | Calcula el preu i el termini d'un enviament abans de sol·licitar-lo. |
+    | Productor → Transport | Sol·licita la recollida i l'enviament d'una comanda. |
+    | Transport → Productor | Confirma que ha recollit la comanda en el Productor. |
+    | Botiga → Transport | Consulta l'estat de l'enviament per a mostrar-lo a la persona clienta. |
+    | Transport → Botiga | Avisa que ha entregat la comanda. |
+
+__Versió de 2 equips__: Botiga i Productor. La Botiga fa i cancel·la comandes, i el Productor avisa quan
+estan llestes o quan es retarden.
 
 ### Adaptacions
 La cadena de producció es pot adaptar a molts negocis diferents. Cada adaptació
@@ -63,31 +76,14 @@ afegeix una __regla de negoci pròpia__ que la fa diferent de la resta:
 - __Ordinadors a mida__: botiga, muntador i transport. Funciona igual que les bicicletes,
     però amb components informàtics (processador, placa base, memòria) i la compatibilitat
     entre ells.
+- __Restauració__: restaurant, proveïdor d'aliments i repartiment a domicili. El restaurant
+    fa de botiga i de productor a la vegada: compra els ingredients al proveïdor, que en
+    descompta l'estoc, i cuina els plats. El repartiment recull les comandes a domicili en el
+    restaurant i n'assigna l'entrega a una persona repartidora.
 - __Impressió 3D__: botiga de figures, granja d'impressores i transport. El temps
     d'impressió depén de la mida de la figura, i el productor assigna cada comanda a
     una impressora lliure.
 
-## Restauració
-Aquesta proposta gira al voltant d'un restaurant que, a més de servir en sala,
-compra els ingredients i ofereix menjar a domicili:
-
-- __Restaurant__: gestiona la carta, les reserves de taula i les comandes.
-- __Proveïdor d'aliments__: gestiona els productes, l'estoc i les comandes dels restaurants.
-- __Repartiment a domicili__: gestiona les persones repartidores i les entregues.
-
-El Restaurant demana els ingredients al Proveïdor, que en descompta l'estoc.
-D'altra banda, les comandes a domicili del Restaurant passen al Repartiment, que
-n'assigna l'entrega a una persona repartidora.
-
-```mermaid
-flowchart LR
-    R["Restaurant"] -- "demana ingredients" --> P["Proveïdor d'aliments"]
-    R -- "envia les comandes<br/>a domicili" --> D["Repartiment a domicili"]
-```
-/// figure-caption: Connexions de l'ecosistema de restauració.
-
-__Versió de 2 equips__: Restaurant i Proveïdor. El Restaurant fa comandes al Proveïdor
-i en consulta l'estoc, i el Proveïdor consulta en el Restaurant l'adreça i l'horari d'entrega.
 
 ## Esdeveniments
 Aquesta proposta reprodueix l'organització de concerts, des de la reserva del recinte
@@ -97,20 +93,28 @@ fins a la venda d'entrades:
 - __Venda d'entrades__: gestiona les entrades i les compres.
 - __Recinte__: gestiona les sales, l'aforament i el calendari.
 
-La Promotora reserva una data en el Recinte per a cada concert. La Venda d'entrades
-publica els concerts de la Promotora i consulta l'aforament del Recinte per a no
-vendre més entrades de les permeses.
+La Promotora reserva una data en el Recinte per a cada concert i, una vegada
+confirmada, el publica en la Venda d'entrades. La Venda d'entrades no pot vendre més
+entrades que l'aforament de la sala, i el dia del concert el Recinte comprova que cada
+entrada és vàlida.
 
-```mermaid
-flowchart LR
-    Pr["Promotora"] -- "reserva una data" --> R["Recinte"]
-    V["Venda d'entrades"] -- "consulta els concerts" --> Pr
-    V -- "consulta l'aforament" --> R
-```
-/// figure-caption: Connexions de l'ecosistema d'esdeveniments.
+{% include "./ecosistemes/components/_exemple_2.html" %}
+/// figure-caption: Comunicacions de l'ecosistema d'esdeveniments.
 
-__Versió de 2 equips__: Venda d'entrades i Recinte. La Venda d'entrades consulta
-l'aforament i el Recinte consulta les entrades venudes per a controlar l'accés.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Promotora → Recinte | Consulta les dates disponibles i reserva una sala per a un concert. |
+    | Promotora → Recinte | Cancel·la la reserva d'una data. |
+    | Recinte → Promotora | Confirma o rebutja una sol·licitud de reserva. |
+    | Promotora → Venda d'entrades | Publica un concert perquè se'n puguen vendre entrades. |
+    | Promotora → Venda d'entrades | Cancel·la un concert i, amb ell, la venda d'entrades. |
+    | Venda d'entrades → Promotora | Informa de les entrades venudes de cada concert. |
+    | Venda d'entrades → Recinte | Consulta l'aforament de la sala d'un concert. |
+    | Recinte → Venda d'entrades | Comprova que una entrada és vàlida i la marca com a utilitzada. |
+
+__Versió de 2 equips__: Venda d'entrades i Recinte. La Venda d'entrades consulta l'aforament, i el Recinte
+valida les entrades en l'accés.
 
 ## Esport
 Aquesta proposta connecta una lliga esportiva amb les instal·lacions on es juguen
@@ -121,17 +125,29 @@ els partits i amb una botiga d'equipacions:
 - __Botiga esportiva__: gestiona les equipacions i les comandes.
 
 La Lliga reserva les pistes on es juguen els partits. A més, els clubs de la Lliga
-encarreguen les equipacions a la Botiga esportiva.
+encarreguen a la Botiga esportiva les equipacions personalitzades dels seus jugadors i
+jugadores.
 
-```mermaid
-flowchart LR
-    L["Lliga"] -- "reserva pistes" --> I["Instal·lacions"]
-    L -- "encarrega equipacions" --> B["Botiga esportiva"]
-```
-/// figure-caption: Connexions de l'ecosistema d'esport.
+{% include "./ecosistemes/components/_exemple_3.html" %}
+/// figure-caption: Comunicacions de l'ecosistema d'esport.
 
-__Versió de 2 equips__: Lliga i Instal·lacions. La Lliga reserva pistes i les
-Instal·lacions consulten el calendari de partits.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Lliga → Instal·lacions | Consulta les pistes disponibles i en reserva una per a un partit. |
+    | Lliga → Instal·lacions | Cancel·la la reserva d'un partit ajornat. |
+    | Instal·lacions → Lliga | Avisa que una pista reservada no està disponible, per exemple, per manteniment. |
+    | Instal·lacions → Lliga | Consulta el calendari de partits per a preveure l'ocupació. |
+    | Lliga → Botiga esportiva | Encarrega les equipacions d'un equip. |
+    | Botiga esportiva → Lliga | Consulta els jugadors i jugadores d'un equip, amb els noms i els dorsals. |
+    | Botiga esportiva → Lliga | Avisa que les equipacions estan llestes. |
+
+En aquest ecosistema, les Instal·lacions i la Botiga esportiva no es comuniquen
+directament. No cal que totes les parelles d'aplicacions es comuniquen: n'hi ha prou que
+cada aplicació complisca els [requisits d'integració](index.md#requisits-dintegracio).
+
+__Versió de 2 equips__: Lliga i Instal·lacions. La Lliga reserva pistes, i les Instal·lacions avisen de les
+incidències i consulten el calendari de partits.
 
 ## Taller mecànic
 Aquesta proposta reprodueix el servei d'un taller de reparació de vehicles:
@@ -140,18 +156,26 @@ Aquesta proposta reprodueix el servei d'un taller de reparació de vehicles:
 - __Recanvis__: gestiona les peces, l'estoc i les comandes dels tallers.
 - __Grua__: gestiona els serveis de remolc i els vehicles grua.
 
-El Taller demana les peces a Recanvis, que en descompta l'estoc. Quan un vehicle
-s'avaria en carretera, la Grua el porta al Taller i hi crea l'ordre de reparació.
+Quan un vehicle s'avaria en carretera, la Grua el porta al Taller i hi crea l'ordre de
+reparació. El Taller demana a Recanvis les peces que necessita, que en descompta l'estoc.
 
-```mermaid
-flowchart LR
-    T["Taller"] -- "demana peces" --> R["Recanvis"]
-    G["Grua"] -- "crea l'ordre<br/>de reparació" --> T
-```
-/// figure-caption: Connexions de l'ecosistema de taller mecànic.
+{% include "./ecosistemes/components/_exemple_4.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de taller mecànic.
 
-__Versió de 2 equips__: Taller i Recanvis. El Taller demana peces i Recanvis
-consulta les ordres de reparació per a reservar-ne les peces.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Taller → Recanvis | Consulta les peces compatibles amb un vehicle i el seu estoc. |
+    | Taller → Recanvis | Fa una comanda de peces per a una ordre de reparació. |
+    | Taller → Recanvis | Retorna una peça que no s'ha utilitzat. |
+    | Recanvis → Taller | Avisa que les peces s'han enviat. |
+    | Grua → Taller | Consulta si el Taller té places lliures abans de portar-hi un vehicle. |
+    | Grua → Taller | Crea l'ordre de reparació del vehicle que porta. |
+    | Taller → Grua | Sol·licita una grua per a recollir o tornar el vehicle d'una persona clienta. |
+    | Taller → Grua | Consulta l'estat d'un servei de remolc. |
+
+__Versió de 2 equips__: Taller i Recanvis. El Taller consulta l'estoc i demana peces, i Recanvis avisa quan
+les envia.
 
 ## Coworking
 Aquesta proposta gira al voltant d'un espai de treball compartit que lloga
@@ -161,20 +185,26 @@ espais a diverses empreses:
 - __Gestor d'empreses__: gestiona les empreses, el seu personal i els contractes de lloguer.
 - __Control d'accés__: gestiona les targetes i els registres d'entrada i d'eixida.
 
-El Gestor d'empreses contracta espais en el Coworking. Quan algú intenta entrar,
-el Control d'accés comprova en el Gestor d'empreses si té un contracte actiu i en
-el Coworking si té una reserva.
+El Gestor d'empreses contracta espais en el Coworking per a les empreses. Quan algú
+intenta entrar, el Control d'accés comprova en el Gestor d'empreses si la seua empresa té
+un contracte actiu i en el Coworking si té un espai o una sala reservada.
 
-```mermaid
-flowchart LR
-    G["Gestor d'empreses"] -- "contracta espais" --> C["Coworking"]
-    A["Control d'accés"] -- "comprova el contracte" --> G
-    A -- "comprova la reserva" --> C
-```
-/// figure-caption: Connexions de l'ecosistema de coworking.
+{% include "./ecosistemes/components/_exemple_5.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de coworking.
 
-__Versió de 2 equips__: Coworking i Gestor d'empreses. El Gestor reserva espais
-i el Coworking valida que l'empresa té un contracte actiu.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Gestor d'empreses → Coworking | Consulta els espais disponibles i en contracta un per a una empresa. |
+    | Gestor d'empreses → Coworking | Reserva una sala de reunions per a una empresa. |
+    | Coworking → Gestor d'empreses | Comprova que una empresa té un contracte actiu abans d'acceptar una reserva. |
+    | Gestor d'empreses → Control d'accés | Dona d'alta o de baixa la targeta d'accés d'una persona treballadora. |
+    | Control d'accés → Gestor d'empreses | Comprova que la persona pertany a una empresa amb un contracte actiu. |
+    | Control d'accés → Coworking | Comprova que la persona té un espai o una sala reservada en aquell moment. |
+    | Coworking → Control d'accés | Consulta quantes persones hi ha dins de l'edifici en cada moment. |
+
+__Versió de 2 equips__: Coworking i Gestor d'empreses. El Gestor d'empreses contracta espais i reserva
+sales, i el Coworking valida que l'empresa té un contracte actiu.
 
 ## Turisme
 Aquesta proposta reprodueix la contractació d'un viatge a través d'una agència:
@@ -183,18 +213,27 @@ Aquesta proposta reprodueix la contractació d'un viatge a través d'una agènci
 - __Lloguer de cotxes__: gestiona els vehicles i els lloguers.
 - __Agència de viatges__: gestiona els paquets turístics i les persones clientes.
 
-L'Agència de viatges consulta la disponibilitat de l'Hotel i del Lloguer de cotxes
-i hi fa les reserves de cada paquet.
+L'Agència de viatges combina en un paquet una estada en l'Hotel i un cotxe de lloguer.
+Per a fer-ho, consulta la disponibilitat de tots dos i, si la persona clienta confirma el
+paquet, fa les dues reserves.
 
-```mermaid
-flowchart LR
-    A["Agència de viatges"] -- "consulta i reserva<br/>habitacions" --> H["Hotel"]
-    A -- "consulta i reserva<br/>vehicles" --> L["Lloguer de cotxes"]
-```
-/// figure-caption: Connexions de l'ecosistema de turisme.
+{% include "./ecosistemes/components/_exemple_6.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de turisme.
 
-__Versió de 2 equips__: Agència de viatges i Hotel. L'Agència consulta la disponibilitat
-i reserva, i l'Hotel consulta les dades de la persona clienta de l'agència.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Agència de viatges → Hotel | Consulta la disponibilitat i els preus de les habitacions i en fa la reserva. |
+    | Agència de viatges → Hotel | Cancel·la una reserva d'habitació. |
+    | Hotel → Agència de viatges | Avisa d'un canvi en una reserva, per exemple, una habitació que ja no està disponible. |
+    | Agència de viatges → Lloguer de cotxes | Consulta els vehicles disponibles i en fa la reserva. |
+    | Agència de viatges → Lloguer de cotxes | Cancel·la una reserva de vehicle. |
+    | Lloguer de cotxes → Agència de viatges | Avisa d'un canvi en una reserva de vehicle. |
+    | Hotel → Lloguer de cotxes | Reserva un cotxe per a una persona allotjada en l'hotel. |
+    | Lloguer de cotxes → Hotel | Consulta les dates d'estada d'una persona per a entregar-li el cotxe en l'hotel. |
+
+__Versió de 2 equips__: Agència de viatges i Hotel. L'Agència consulta la disponibilitat i fa les reserves, i
+l'Hotel l'avisa dels canvis.
 
 ## Mercat local
 Aquesta proposta inclou un banc, que permet treballar amb diners i saldos:
@@ -203,22 +242,32 @@ Aquesta proposta inclou un banc, que permet treballar amb diners i saldos:
 - __Banc__: gestiona els comptes, els moviments i les transferències.
 - __Transport__: gestiona els enviaments i el seu seguiment.
 
-La Botiga cobra cada comanda amb una transferència al Banc, que la denega si el
-compte no té prou saldo. Després, la Botiga sol·licita l'enviament al Transport.
+La Botiga cobra cada comanda amb una transferència del compte de la persona clienta al
+compte de la Botiga. El Banc denega la transferència si el compte no té prou saldo. Després,
+la Botiga sol·licita l'enviament al Transport, que cobra el servei a la Botiga també a
+través del Banc.
 
-```mermaid
-flowchart LR
-    B["Botiga de productors"] -- "cobra amb<br/>una transferència" --> Bn["Banc"]
-    B -- "sol·licita l'enviament" --> T["Transport"]
-```
-/// figure-caption: Connexions de l'ecosistema de mercat local.
+{% include "./ecosistemes/components/_exemple_7.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de mercat local.
 
-El Banc és l'aplicació amb més lògica de negoci pura (saldos, validacions,
-moviments), i per això és adequada per a un equip que vulga aprofundir en la capa
-de domini i en les proves.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Botiga de productors → Banc | Sol·licita una transferència per a cobrar una comanda. |
+    | Botiga de productors → Banc | Consulta els moviments del compte de la Botiga. |
+    | Banc → Botiga de productors | Confirma o denega la transferència d'una comanda. |
+    | Botiga de productors → Transport | Sol·licita l'enviament d'una comanda. |
+    | Botiga de productors → Transport | Consulta l'estat d'un enviament. |
+    | Transport → Botiga de productors | Avisa que ha entregat una comanda. |
+    | Transport → Banc | Sol·licita una transferència per a cobrar els enviaments a la Botiga. |
+    | Banc → Transport | Confirma o denega la transferència. |
 
-__Versió de 2 equips__: Botiga de productors i Banc. La Botiga cobra amb transferències
-i el Banc consulta les dades del comerç.
+El Banc és l'aplicació amb més lògica de negoci pura (saldos, validacions i
+moviments), i per això és adequada per a un equip que vulga aprofundir en la capa de domini
+i en les proves.
+
+__Versió de 2 equips__: Botiga de productors i Banc. La Botiga sol·licita els cobraments, i el Banc els
+confirma o els denega.
 
 ## Videojocs
 Aquesta proposta connecta una plataforma de venda de videojocs amb dues comunitats
@@ -228,15 +277,22 @@ que en depenen:
 - __Ressenyes__: gestiona les valoracions i els comentaris.
 - __Tornejos__: gestiona les inscripcions, les partides i el rànquing.
 
-Ressenyes i Tornejos comproven en la Plataforma que la persona usuària té el joc
-abans de deixar-la valorar-lo o inscriure's en un torneig.
+Ressenyes i Tornejos depenen de la Plataforma: abans de deixar que una persona valore
+un joc o s'inscriga en un torneig, comproven que l'ha comprat. Al seu torn, la Plataforma
+mostra en la fitxa de cada joc la seua valoració i els tornejos actius.
 
-```mermaid
-flowchart LR
-    R["Ressenyes"] -- "comprova que<br/>té el joc" --> P["Plataforma de venda"]
-    T["Tornejos"] -- "comprova que<br/>té el joc" --> P
-```
-/// figure-caption: Connexions de l'ecosistema de videojocs.
+{% include "./ecosistemes/components/_exemple_8.html" %}
+/// figure-caption: Comunicacions de l'ecosistema de videojocs.
 
-__Versió de 2 equips__: Plataforma de venda i Tornejos. Tornejos valida que la persona
-usuària té el joc i la Plataforma mostra els tornejos de cada joc.
+??? info "Comunicacions possibles entre les aplicacions"
+    | Petició | Comunicació |
+    |---------|-------------|
+    | Ressenyes → Plataforma de venda | Consulta el catàleg de jocs. |
+    | Ressenyes → Plataforma de venda | Comprova que la persona té el joc que vol valorar. |
+    | Plataforma de venda → Ressenyes | Consulta la valoració mitjana d'un joc per a mostrar-la en la seua fitxa. |
+    | Tornejos → Plataforma de venda | Consulta el catàleg de jocs. |
+    | Tornejos → Plataforma de venda | Comprova que la persona té el joc del torneig. |
+    | Plataforma de venda → Tornejos | Consulta els tornejos actius d'un joc. |
+
+__Versió de 2 equips__: Plataforma de venda i Tornejos. Tornejos comprova les compres, i la Plataforma
+consulta els tornejos de cada joc.
